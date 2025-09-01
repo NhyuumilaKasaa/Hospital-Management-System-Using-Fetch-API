@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Administration Management System</title>
+    </head>
+    <body>
+        <form id="adminform">
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username"><br>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"><br>
+
+            <label for="role">Role</label>
+            <input type="text" id="role" name="role"><br>
+
+            <label for="department">Department</label>
+            <input type="text" id="department" name="department"><br>
+
+            <input type="submit" value="submit">
+        </form>
+
+        <script>
+            document.getElementById("adminform").addEventListener("submit", async function(event){
+                event.preventDefault();
+
+                const adminData={
+                    username:document.getElementById("username").value,
+                    password:document.getElementById("password").value,
+                    role:document.getElementById("role").value,
+                    department:document.getElementById("department").value
+                };
+
+                try{
+                    const response=await fetch("/admin",{
+                        method:"POST",
+                        headers:{ "Content-Type":"application/json"},
+                        body:JSON.stringify(adminData)
+                    });
+
+                    if(response.ok){
+                        const savedAdmin=await response.json();
+                        alert(`Saved Admin:${savedAdmin.username}`);
+
+                        document.getElementById("adminform").reset();
+                    }else{
+                        alert("Failed to submit admin details.")
+                    }
+
+                }catch(error){
+                    console.error("Error:",error);
+                    alert("Something is wrong!");
+                }
+            });
+        </script>
+    </body>
+</html>

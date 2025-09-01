@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Bill Management System</title>
+    </head>
+    <body>
+        <form id="billform">
+
+            <label for="pid">Patient ID</label>
+            <input type="number" id="pid" name="pid"><br>
+
+            <label for="totalAmount">Total Amount</label>
+            <input type="number" id="totalAmount" name="totalAmount"><br>
+
+            <label for="paidStatus">Paid Status</label>
+            <input type="text" id="paidStatus" name="paidStatus"><br>
+
+            <label for="paidDate">Date of Payment</label>
+            <input type="text" id="paidDate" name="paidDate"><br>
+
+            <input type="submit" value="submit">
+        </form>
+
+        <script>
+            document.getElementById("billform").addEventListener("submit", async function(event){
+                event.preventDefault();
+
+                const billData={
+                    pid:document.getElementById("pid").value,
+                    totalAmount:document.getElementById("totalAmount").value,
+                    paidStatus:document.getElementById("paidStatus").value,
+                    paidDate:document.getElementById("paidDate").value
+                };
+
+                try{
+                    const response=await fetch("/bill",{
+                        method:"POST",
+                        headers:{ "Content-Type":"application/json"},
+                        body:JSON.stringify(billData)
+                    });
+
+                    if(response.ok){
+                        const savedBill=await response.json();
+                        alert(`Saved Bill for Patient ID:${savedBill.pid}`);
+
+                        document.getElementById("billform").reset();
+                    }else{
+                        alert("Failed to submit bill details.")
+                    }
+
+                }catch(error){
+                    console.error("Error:",error);
+                    alert("Something is wrong!");
+                }
+            });
+        </script>
+    </body>
+</html>
+
+                

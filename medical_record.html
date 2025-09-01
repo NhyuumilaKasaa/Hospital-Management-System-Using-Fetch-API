@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Medical Record Management System</title>
+    </head>
+    <body>
+        <form id="medicalrecordform">
+
+            <label for="pid">Patient ID</label>
+            <input type="number" id="pid" name="pid"><br>
+
+            <label for="did">Doctor ID</label>
+            <input type="text" id="did" name="did"><br>
+
+            <label for="diagnosis">Diagnosis</label>
+            <input type="text" id="diagnosis" name="diagnosis"><br>
+
+            <label for="prescription">Prescription</label>
+            <input type="text" id="prescription" name="prescription"><br>
+
+            <label for="testDone">Tests Done</label>
+            <input type="text" id="testDone" name="testDone"><br>
+
+            <input type="submit" value="submit">
+        </form>
+
+        <script>
+            document.getElementById("medicalrecordform").addEventListener("submit", async function(event){
+                event.preventDefault();
+
+                const medicalRecordData={
+                    pid:document.getElementById("pid").value,
+                    did:document.getElementById("did").value,
+                    diagnosis:document.getElementById("diagnosis").value,
+                    prescription:document.getElementById("prescription").value,
+                    testDone:document.getElementById("testDone").value
+                };
+
+                try{
+                    const response=await fetch("/medicalrecord",{
+                        method:"POST",
+                        headers:{ "Content-Type":"application/json"},
+                        body:JSON.stringify(medicalRecordData)
+                    });
+
+                    if(response.ok){
+                        const savedMedicalRecord=await response.json();
+                        alert(`Saved Medical Record for Patient ID:${savedMedicalRecord.pid}`);
+
+                        document.getElementById("medicalrecordform").reset();
+                    }else{
+                        alert("Failed to submit medical record details.")
+                    }
+
+                }catch(error){
+                    console.error("Error:",error);
+                    alert("Something is wrong!");
+                }         
+            });
+        </script>
+    </body>
+</html>

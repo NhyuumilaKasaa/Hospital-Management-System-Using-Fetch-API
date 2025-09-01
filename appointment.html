@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Appointment Management System</title>
+    </head>
+    <body>
+        <form id="appointmentform">
+
+            <label for="pname">Patient Name</label>
+            <input type="text" id="pname" name="pname"><br>
+
+            <label for="did">Doctor ID</label>
+            <input type="text" id="did" name="did"><br>
+
+            <label for="appointmentDate">Appointment Date</label>
+            <input type="text" id="appointmentDate" name="appointmentDate"><br>
+
+            <label for="appointmentTime">Appointment Time</label>
+            <input type="text" id="appointmentTime" name="appointmentTime"><br>
+
+            <label for="appStatus">Appointment Status</label>
+            <input type="text" id="appStatus" name="appStatus"><br>
+
+            <input type="submit" value="submit">
+        </form>
+
+        <script>
+            document.getElementById("appointmentform").addEventListener("submit", async function(event){
+                event.preventDefault();
+
+                const appointmentData={
+                    pname:document.getElementById("pname").value,
+                    did:document.getElementById("did").value,
+                    appointmentDate:document.getElementById("appointmentDate").value,
+                    appointmentTime:document.getElementById("appointmentTime").value,
+                    appStatus:document.getElementById("appStatus").value
+                };
+
+                try{
+                    const response=await fetch("/appointment",{
+                        method:"POST",
+                        headers:{ "Content-Type":"application/json"},
+                        body:JSON.stringify(appointmentData)
+                    });
+
+                    if(response.ok){
+                        const savedAppointment=await response.json();
+                        alert(`Saved Appointment for:${savedAppointment.pname}`);
+
+                        document.getElementById("appointmentform").reset();
+                    }else{
+                        alert("Failed to submit appointment details.")
+                    }
+
+                }catch(error){
+                    console.error("Error:",error);
+                    alert("Something is wrong!");
+                }
+            });
+        </script>
+    </body>
+</html>
